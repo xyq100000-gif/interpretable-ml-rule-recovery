@@ -1,0 +1,714 @@
+{
+  "replicate": 0,
+  "outer_fold": 0,
+  "fits": {
+    "reference": {
+      "proxy_to_original": {},
+      "clan": {
+        "true": [
+          "x013",
+          "x015"
+        ],
+        "plain": [
+          "x015",
+          "x013"
+        ],
+        "guarded": [
+          "x015",
+          "x013"
+        ],
+        "plain_k": 3,
+        "guarded_k": 3
+      },
+      "rank": [
+        {
+          "clan": 0,
+          "true": {
+            "feature": "x008",
+            "direction": 1,
+            "cuts": [
+              -0.6,
+              0.3
+            ]
+          },
+          "estimated": {
+            "feature": "x008",
+            "direction": 1,
+            "cuts": [
+              -0.627559,
+              0.277532
+            ]
+          }
+        },
+        {
+          "clan": 1,
+          "true": {
+            "feature": "x010",
+            "direction": -1,
+            "cuts": [
+              -0.3,
+              0.55
+            ]
+          },
+          "estimated": {
+            "feature": "x010",
+            "direction": -1,
+            "cuts": [
+              -0.295018,
+              0.552433
+            ]
+          }
+        },
+        {
+          "clan": 2,
+          "true": {
+            "feature": "x011",
+            "direction": -1,
+            "cuts": [
+              -0.45,
+              0.45
+            ]
+          },
+          "estimated": {
+            "feature": "x011",
+            "direction": -1,
+            "cuts": [
+              -0.398451,
+              0.432795
+            ]
+          }
+        },
+        {
+          "clan": 3,
+          "true": {
+            "feature": "x012",
+            "direction": 1,
+            "cuts": [
+              -0.25,
+              0.65
+            ]
+          },
+          "estimated": {
+            "feature": "x012",
+            "direction": 1,
+            "cuts": [
+              -0.228479,
+              0.604063
+            ]
+          }
+        }
+      ],
+      "formula": {
+        "true": {
+          "intercept": 4,
+          "coefficients": {
+            "x002": 7,
+            "x003": -3
+          }
+        },
+        "estimated": {
+          "intercept": 4,
+          "coefficients": {
+            "x002": 7,
+            "x003": -3
+          }
+        },
+        "selected_cap": 2,
+        "ridge_penalty": 0.1
+      }
+    },
+    "wide": {
+      "proxy_to_original": {},
+      "clan": {
+        "true": [
+          "x445",
+          "x246"
+        ],
+        "plain": [
+          "x246",
+          "x445"
+        ],
+        "guarded": [
+          "x246",
+          "x445"
+        ],
+        "plain_k": 3,
+        "guarded_k": 3
+      },
+      "rank": [
+        {
+          "clan": 0,
+          "true": {
+            "feature": "x211",
+            "direction": 1,
+            "cuts": [
+              -0.6,
+              0.3
+            ]
+          },
+          "estimated": {
+            "feature": "x211",
+            "direction": 1,
+            "cuts": [
+              -0.627559,
+              0.277532
+            ]
+          }
+        },
+        {
+          "clan": 1,
+          "true": {
+            "feature": "x263",
+            "direction": -1,
+            "cuts": [
+              -0.3,
+              0.55
+            ]
+          },
+          "estimated": {
+            "feature": "x263",
+            "direction": -1,
+            "cuts": [
+              -0.295018,
+              0.552433
+            ]
+          }
+        },
+        {
+          "clan": 2,
+          "true": {
+            "feature": "x281",
+            "direction": -1,
+            "cuts": [
+              -0.45,
+              0.45
+            ]
+          },
+          "estimated": {
+            "feature": "x281",
+            "direction": -1,
+            "cuts": [
+              -0.398451,
+              0.432795
+            ]
+          }
+        },
+        {
+          "clan": 3,
+          "true": {
+            "feature": "x369",
+            "direction": 1,
+            "cuts": [
+              -0.25,
+              0.65
+            ]
+          },
+          "estimated": {
+            "feature": "x369",
+            "direction": 1,
+            "cuts": [
+              -0.228479,
+              0.604063
+            ]
+          }
+        }
+      ],
+      "formula": {
+        "true": {
+          "intercept": 4,
+          "coefficients": {
+            "x066": 7,
+            "x037": -3
+          }
+        },
+        "estimated": {
+          "intercept": 4,
+          "coefficients": {
+            "x037": -3,
+            "x066": 7
+          }
+        },
+        "selected_cap": 2,
+        "ridge_penalty": 100.0
+      }
+    },
+    "noise": {
+      "proxy_to_original": {},
+      "clan": {
+        "true": [
+          "x013",
+          "x015"
+        ],
+        "plain": [
+          "x013",
+          "x015"
+        ],
+        "guarded": [
+          "x013",
+          "x015"
+        ],
+        "plain_k": 9,
+        "guarded_k": 9
+      },
+      "rank": [
+        {
+          "clan": 0,
+          "true": {
+            "feature": "x008",
+            "direction": 1,
+            "cuts": [
+              -0.6,
+              0.3
+            ]
+          },
+          "estimated": {
+            "feature": "x008",
+            "direction": 1,
+            "cuts": [
+              -0.545876,
+              0.55226
+            ]
+          }
+        },
+        {
+          "clan": 1,
+          "true": {
+            "feature": "x010",
+            "direction": -1,
+            "cuts": [
+              -0.3,
+              0.55
+            ]
+          },
+          "estimated": {
+            "feature": "x010",
+            "direction": -1,
+            "cuts": [
+              -0.27093,
+              0.827508
+            ]
+          }
+        },
+        {
+          "clan": 2,
+          "true": {
+            "feature": "x011",
+            "direction": -1,
+            "cuts": [
+              -0.45,
+              0.45
+            ]
+          },
+          "estimated": {
+            "feature": "x011",
+            "direction": -1,
+            "cuts": [
+              -0.398451,
+              0.518732
+            ]
+          }
+        },
+        {
+          "clan": 3,
+          "true": {
+            "feature": "x012",
+            "direction": 1,
+            "cuts": [
+              -0.25,
+              0.65
+            ]
+          },
+          "estimated": {
+            "feature": "x012",
+            "direction": 1,
+            "cuts": [
+              -0.335545,
+              0.578421
+            ]
+          }
+        }
+      ],
+      "formula": {
+        "true": {
+          "intercept": 4,
+          "coefficients": {
+            "x002": 7,
+            "x003": -3
+          }
+        },
+        "estimated": {
+          "intercept": 5,
+          "coefficients": {
+            "x002": 6,
+            "x003": -3
+          }
+        },
+        "selected_cap": 2,
+        "ridge_penalty": 10.0
+      }
+    },
+    "wide_noise": {
+      "proxy_to_original": {},
+      "clan": {
+        "true": [
+          "x445",
+          "x246"
+        ],
+        "plain": [
+          "x445",
+          "x246"
+        ],
+        "guarded": [
+          "x445",
+          "x246"
+        ],
+        "plain_k": 9,
+        "guarded_k": 9
+      },
+      "rank": [
+        {
+          "clan": 0,
+          "true": {
+            "feature": "x211",
+            "direction": 1,
+            "cuts": [
+              -0.6,
+              0.3
+            ]
+          },
+          "estimated": {
+            "feature": "x211",
+            "direction": 1,
+            "cuts": [
+              -0.545876,
+              0.55226
+            ]
+          }
+        },
+        {
+          "clan": 1,
+          "true": {
+            "feature": "x263",
+            "direction": -1,
+            "cuts": [
+              -0.3,
+              0.55
+            ]
+          },
+          "estimated": {
+            "feature": "x263",
+            "direction": -1,
+            "cuts": [
+              -0.27093,
+              0.827508
+            ]
+          }
+        },
+        {
+          "clan": 2,
+          "true": {
+            "feature": "x281",
+            "direction": -1,
+            "cuts": [
+              -0.45,
+              0.45
+            ]
+          },
+          "estimated": {
+            "feature": "x281",
+            "direction": -1,
+            "cuts": [
+              -0.398451,
+              0.518732
+            ]
+          }
+        },
+        {
+          "clan": 3,
+          "true": {
+            "feature": "x369",
+            "direction": 1,
+            "cuts": [
+              -0.25,
+              0.65
+            ]
+          },
+          "estimated": {
+            "feature": "x369",
+            "direction": 1,
+            "cuts": [
+              -0.335545,
+              0.578421
+            ]
+          }
+        }
+      ],
+      "formula": {
+        "true": {
+          "intercept": 4,
+          "coefficients": {
+            "x066": 7,
+            "x037": -3
+          }
+        },
+        "estimated": {
+          "intercept": 5,
+          "coefficients": {
+            "x037": -3,
+            "x066": 6
+          }
+        },
+        "selected_cap": 2,
+        "ridge_penalty": 1000.0
+      }
+    },
+    "proxy": {
+      "proxy_to_original": {
+        "x009": "x013",
+        "x005": "x015",
+        "x007": "x008",
+        "x006": "x010",
+        "x016": "x011",
+        "x004": "x012",
+        "x014": "x002",
+        "x001": "x003"
+      },
+      "clan": {
+        "true": [
+          "x013",
+          "x015"
+        ],
+        "plain": [
+          "x005",
+          "x015"
+        ],
+        "guarded": [
+          "x005",
+          "x013"
+        ],
+        "plain_k": 9,
+        "guarded_k": 9
+      },
+      "rank": [
+        {
+          "clan": 0,
+          "true": {
+            "feature": "x008",
+            "direction": 1,
+            "cuts": [
+              -0.6,
+              0.3
+            ]
+          },
+          "estimated": {
+            "feature": "x007",
+            "direction": 1,
+            "cuts": [
+              -0.63327,
+              0.248735
+            ]
+          }
+        },
+        {
+          "clan": 1,
+          "true": {
+            "feature": "x010",
+            "direction": -1,
+            "cuts": [
+              -0.3,
+              0.55
+            ]
+          },
+          "estimated": {
+            "feature": "x010",
+            "direction": -1,
+            "cuts": [
+              -0.295018,
+              0.552433
+            ]
+          }
+        },
+        {
+          "clan": 2,
+          "true": {
+            "feature": "x011",
+            "direction": -1,
+            "cuts": [
+              -0.45,
+              0.45
+            ]
+          },
+          "estimated": {
+            "feature": "x011",
+            "direction": -1,
+            "cuts": [
+              -0.398451,
+              0.432795
+            ]
+          }
+        },
+        {
+          "clan": 3,
+          "true": {
+            "feature": "x012",
+            "direction": 1,
+            "cuts": [
+              -0.25,
+              0.65
+            ]
+          },
+          "estimated": {
+            "feature": "x004",
+            "direction": 1,
+            "cuts": [
+              -0.234478,
+              0.63227
+            ]
+          }
+        }
+      ],
+      "formula": {
+        "true": {
+          "intercept": 4,
+          "coefficients": {
+            "x002": 7,
+            "x003": -3
+          }
+        },
+        "estimated": {
+          "intercept": 4,
+          "coefficients": {
+            "x002": 7,
+            "x003": -3
+          }
+        },
+        "selected_cap": 2,
+        "ridge_penalty": 0.1
+      }
+    },
+    "copies": {
+      "proxy_to_original": {
+        "x009": "x013",
+        "x005": "x015",
+        "x007": "x008",
+        "x006": "x010",
+        "x016": "x011",
+        "x004": "x012",
+        "x014": "x002",
+        "x001": "x003"
+      },
+      "clan": {
+        "true": [
+          "x013",
+          "x015"
+        ],
+        "plain": [
+          "x005",
+          "x015"
+        ],
+        "guarded": [
+          "x005",
+          "x009"
+        ],
+        "plain_k": 9,
+        "guarded_k": 3
+      },
+      "rank": [
+        {
+          "clan": 0,
+          "true": {
+            "feature": "x008",
+            "direction": 1,
+            "cuts": [
+              -0.6,
+              0.3
+            ]
+          },
+          "estimated": {
+            "feature": "x007",
+            "direction": 1,
+            "cuts": [
+              -0.627559,
+              0.277532
+            ]
+          }
+        },
+        {
+          "clan": 1,
+          "true": {
+            "feature": "x010",
+            "direction": -1,
+            "cuts": [
+              -0.3,
+              0.55
+            ]
+          },
+          "estimated": {
+            "feature": "x006",
+            "direction": -1,
+            "cuts": [
+              -0.295018,
+              0.552433
+            ]
+          }
+        },
+        {
+          "clan": 2,
+          "true": {
+            "feature": "x011",
+            "direction": -1,
+            "cuts": [
+              -0.45,
+              0.45
+            ]
+          },
+          "estimated": {
+            "feature": "x011",
+            "direction": -1,
+            "cuts": [
+              -0.398451,
+              0.432795
+            ]
+          }
+        },
+        {
+          "clan": 3,
+          "true": {
+            "feature": "x012",
+            "direction": 1,
+            "cuts": [
+              -0.25,
+              0.65
+            ]
+          },
+          "estimated": {
+            "feature": "x004",
+            "direction": 1,
+            "cuts": [
+              -0.228479,
+              0.604063
+            ]
+          }
+        }
+      ],
+      "formula": {
+        "true": {
+          "intercept": 4,
+          "coefficients": {
+            "x002": 7,
+            "x003": -3
+          }
+        },
+        "estimated": {
+          "intercept": 4,
+          "coefficients": {
+            "x001": -3,
+            "x002": 7
+          }
+        },
+        "selected_cap": 2,
+        "ridge_penalty": 0.1
+      }
+    }
+  }
+}

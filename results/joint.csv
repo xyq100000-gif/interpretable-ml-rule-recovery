@@ -1,0 +1,7 @@
+scenario,fits,high_r2,high_wrong_support,high_wrong_formula,high_family_exact
+reference,400,400,0,0,400
+wide,400,400,0,0,400
+noise,400,0,0,0,0
+wide_noise,400,0,0,0,0
+proxy,400,400,163,163,400
+copies,400,400,292,292,400

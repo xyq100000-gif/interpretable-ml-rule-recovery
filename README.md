@@ -1,128 +1,60 @@
-# From Classification to Rule Recovery: An Interpretable ML Pipeline
+# Rule recovery under correlated predictors
 
-This repository refactors a coursework submission into a compact, research-oriented case study on **interpretable structure discovery from synthetic tabular data**. Rather than treating the task as a standard prediction exercise, the project asks whether hidden decision rules can be recovered with simple, transparent models.
+**Can a model predict accurately while selecting the wrong variables?** In 400 fits with near copies of the real predictors, every test-fold R² reached 0.95. In **163 fits (40.75%)**, the set of variables in the fitted equation differed from the generating equation.
 
-The pipeline is organised in three stages:
+The experiment has known ground truth. It separates identifying the right terms, predicting new cases and remaining reliable after a change in the input distribution.
 
-1. **Clan inference** using sparse feature selection and k-nearest neighbours.
-2. **Within-clan rank rule discovery** using single-feature threshold rules.
-3. **Prowess formula recovery** using sparse linear search with integer-constrained interpretability.
+[Four-page study](reports/Case_Study.pdf) · [Download the bilingual explorer](https://github.com/xyq100000-gif/interpretable-ml-rule-recovery/raw/refs/heads/main/index.html) · [Methods](docs/methods.md)
 
-The emphasis is not on achieving the highest possible predictive score, but on showing how a sequence of lightweight models can reconstruct latent structure in a controlled setting.
+Open the downloaded **index.html** in a browser. Switch from near copies to exact copies. In **Proxy drift**, move the test-time correlation or change one term in the worked example. Switch to **中文** for Chinese. All calculations in the viewer run offline.
 
-## Why this project matters
+![Four hundred fits grouped by which variables the equation recovered](reports/dashboard.png)
 
-Many machine learning portfolios are dominated by black-box prediction tasks. This project is different in two ways:
 
-- it prioritises **recoverability and interpretability** over model complexity;
-- it treats modelling as a process of **reverse-engineering latent rules**, not just fitting outputs.
+## What changes when a substitute stops working?
 
-That makes it a useful small-scale example of research training in interpretable modelling, feature selection, structured prediction, and sparse model search.
+The score is 4 + 7z₇ − 3z₈ plus independent noise. Each signal has a substitute during training. In a paired test, replace only the substitutes with independent noise. Keep the original predictors, outcomes and trained equations fixed.
 
-## Main results
+| Training setting | Original equation recovered | Original MAE | Disrupted MAE | Analytic MAE at zero correlation |
+| --- | ---: | ---: | ---: | ---: |
+| Correlation 0.999 | 59.25% | 0.802 | 1.808 | 1.812 |
+| Exact copies | 27.00% | 0.799 | 5.174 | 5.151 |
 
-Using the refactored pipeline on the provided synthetic dataset:
+Of the 163 near-copy mismatches, 93 retained both original terms and added another. Seventy omitted one original. Grouping terms by their known source recovers the correct family coefficients in every fit in both settings. Only exact copies are interchangeable by design. See the [joint counts](results/joint.csv), [variable audit](results/support.csv), [paired perturbations](results/transport.csv) and [analytic sensitivity curve](results/risk.csv).
 
-- the clan classifier selected **`avoidance`** and **`peril`** as the most discriminative pair of features;
-- repeated stratified 5-fold cross-validation selected **`k = 9`** for KNN, with mean accuracy **0.9416**;
-- the fitted clan classifier achieved **0.948** training accuracy;
-- per-clan threshold rules achieved **perfect training separation (1.000)** for rank prediction;
-- the sparse prowess model recovered the formula:
+## Test the evaluation itself
 
-```text
-prowess = -27796 + 6*charring + 887*sliminess
+Each setting uses 100 independent synthetic datasets of 256 cases. Four outer folds score predictions. Three inner folds rebuild feature screening, scaling and model selection. The 400 fits per setting have overlapping training rows. Uncertainty calculations use **datasets** as the independent units.
+
+* **Random-label check.** Four balanced-in-expectation classes and 512 independent features give 25.16% accuracy with nested validation. Screening and scaling globally, then choosing and scoring k on the same cases, gives a misleading 31.51%. The paired gap is 6.35 percentage points with an approximate 95% simulation interval of 5.62 to 7.07. The [seven protocols](results/leakage.csv) isolate those steps.
+* **Upstream errors.** A predicted group routes cases to a rank rule. In the reference setting, 1,699 routing errors spoiled an otherwise correct rank and 15 rescued one. The resulting gap between known and predicted groups is 6.58 percentage points. [Inspect the accounting](results/cascade.csv).
+* **Wrong assumptions.** The sparse integer search is competitive when the generating law is sparse and integer. Under an eight-term law it loses to ridge regression, with MAE of 3.468 against 0.837. [Check the alternative laws](results/sensitivity.csv).
+
+## A second round on new simulated data
+
+After the first comparison, 200 fresh replicate IDs per setting each supplied 192 training cases and 64 untouched test cases. Routing by the nearest centroid instead of nearest neighbours raised reference rank accuracy from 91.46% to 92.63%, a paired gain of 1.16 points before rounding.
+
+Listing plausible equations increased inclusion of the true near-copy formula from 56% to 74.5%. Averaging the list after a disruption made prediction **worse**, with MAE rising from 1.824 to 3.904. The [confirmation table](results/confirmation.csv) also records the contrasting exact-copy result. These are separate simulations under the same generator.
+
+## Reproduce the evidence
+
+Use Python 3.14 in a fresh environment. The checked Windows run used CPython 3.14.3. After installation, the commands below work offline.
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe reproduce.py --checksums
+.\.venv\Scripts\python.exe reproduce.py
+.\.venv\Scripts\python.exe presentation/build.py
 ```
 
-with training **R² = 0.9993**.
+On macOS or Linux use `python3.14` and `.venv/bin/python`. The first command checks integrity only. The second regenerates 13 aggregate files in memory, compares their hashes and runs 31 tests. No data downloads are needed. Different numerical libraries can change near ties and rounding.
 
-## Repository structure
+The final command rebuilds the bilingual viewer in memory and compares it to the published HTML. Add `--out preview.html` to write a new file. For optional interface tests, make Playwright 1.62.1 available to Node.js and run `node presentation/check.cjs runs/browser` with Edge or set `BROWSER_PATH` to a Chromium executable. The [print source](presentation/brief.html) is a fixed narrative snapshot. Use A4, no margins and background graphics.
 
-```text
-interpretable-ml-rule-recovery/
-├── README.md
-├── requirements.txt
-├── data/
-│   └── raw/machlearnia.csv
-├── notebooks/
-│   └── refactored_analysis.ipynb
-├── scripts/
-│   └── run_pipeline.py
-├── src/
-│   └── interpreterule/
-│       ├── clan_classifier.py
-│       ├── rank_rules.py
-│       ├── prowess.py
-│       ├── tournament.py
-│       └── pipeline.py
-├── outputs/
-│   ├── metrics.json
-│   ├── rank_rules.csv
-│   ├── prowess_formula.csv
-│   └── figures/
-├── tests/
-│   └── test_reproducibility.py
-└── docs/
-    ├── portfolio_positioning.md
-    └── cv_project_entry.md
-```
+## Project history
 
-## Methods overview
+The earlier exercise motivated the three prediction tasks. Its labelled data and assessment materials are outside the new simulation. The [historical comparison](docs/methods.md#historical-comparison) uses aggregate results and is optional. The inherited [licence file](LICENSE) contains placeholder text only. All new experiments use generated inputs. This follow-up was developed with AI assistance.
 
-### 1. Clan classification
+[Original study](https://github.com/xyq100000-gif/interpretable-ml-rule-recovery/tree/archive-v1-rule-pipeline) · [Original commit](https://github.com/xyq100000-gif/interpretable-ml-rule-recovery/commit/db3b80c03ed079ecca94e3fa31053ba615663225)
 
-A Fisher-score screening step identifies the most discriminative pair of features. A hand-implemented KNN classifier is then tuned using repeated stratified 5-fold cross-validation. The final model also reports vote-share confidence on test predictions.
-
-### 2. Rank rule learning
-
-For each clan, the code searches for a single explanatory variable and two thresholds that split rank into three ordered groups. This produces simple rules that are directly interpretable and easy to audit.
-
-### 3. Prowess formula recovery
-
-Candidate subsets of explanatory variables are evaluated using ordinary least squares and cross-validated MAE. The final selected formula is rounded to integer coefficients to favour transparent reconstruction over purely numeric optimisation.
-
-## How to run
-
-Run the full pipeline:
-
-```bash
-python scripts/run_pipeline.py
-```
-
-This produces predictions, summary metrics, recovered rules, the recovered prowess formula, and diagnostic figures in `outputs/`.
-
-To inspect the analysis in notebook form, open:
-
-```text
-notebooks/refactored_analysis.ipynb
-```
-
-## What is intentionally not claimed
-
-This is a **synthetic** and highly controlled setting. The project does **not** claim robustness on noisy real-world data, nor does it present a novel algorithm. Its value lies in careful problem decomposition and transparent model design.
-
-In particular:
-
-- the hidden rules are recoverable by design;
-- performance is reported in a low-noise setting;
-- interpretability is prioritised over flexible function approximation;
-- the project should be read as a **method-focused portfolio case study**, not as a research contribution in itself.
-
-## Possible extensions
-
-Natural next steps would include:
-
-- replacing pairwise Fisher screening with sparse discriminant analysis or penalised multinomial models;
-- evaluating robustness under injected noise and feature corruption;
-- formalising the formula search as symbolic regression or constrained model selection;
-- comparing threshold-rule recovery with decision trees or ordinal classification baselines.
-
-## Portfolio positioning
-
-This project is best presented as a compact example of:
-
-- interpretable machine learning;
-- structured tabular prediction;
-- sparse model search;
-- reverse-engineering latent decision rules.
-
-It is suitable as a **supporting GitHub project** for applications in statistical machine learning, interpretable ML, or probabilistic modelling.
