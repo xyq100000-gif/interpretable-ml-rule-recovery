@@ -54,7 +54,7 @@ The final command rebuilds the bilingual viewer in memory and compares it to the
 
 ## Project history
 
-The earlier exercise motivated the three prediction tasks. Its labelled data and assessment materials are outside the new simulation. The [historical comparison](docs/methods.md#historical-comparison) uses aggregate results and is optional. The inherited [licence file](LICENSE) contains placeholder text only. All new experiments use generated inputs. This follow-up was developed with AI assistance.
+The earlier exercise motivated the three prediction tasks. Its labelled data and assessment materials are outside the new simulation. The [historical comparison](docs/methods.md#historical-comparison) uses aggregate results and is optional. The inherited [licence file](LICENSE) contains placeholder text only. All new experiments use generated inputs.
 
 [Original study](https://github.com/xyq100000-gif/interpretable-ml-rule-recovery/tree/archive-v1-rule-pipeline) · [Original commit](https://github.com/xyq100000-gif/interpretable-ml-rule-recovery/commit/db3b80c03ed079ecca94e3fa31053ba615663225)
 
